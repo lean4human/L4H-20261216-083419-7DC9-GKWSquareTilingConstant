@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "28d8105bcb23344661cb51ab9a04b980b2ae7b585873a09453b25078d718efac",
-      "source": {
-        "revision": "c6d7a679f23355465437f748533c4a0d34a6804b",
-        "path": "README.md",
-        "sha256": "918d7cec9bbe1a4f05343b1d638224014b32f9e464a7e60a6ae41847cf55b579",
-        "authors": [
-          "Manting Guo",
-          "Peiru Kuang",
-          "Yan Wang"
-        ],
-        "locator": "p. 18, S8 after Problem 8.1",
-        "prior_credit": "Guo, Kuang and Wang ask this in Section 8. Zixuan He gives the constant in Theorem 2. Jinghua Deng proves the expansion with a quantitative error in Theorem 1.4."
-      },
       "reading": {
         "en": {
           "statement": "Does $\\log f_2(d)/n-\\log d$ tend to $-(3+\\log 2)/2$?",
@@ -37,7 +23,45 @@
           "title": "正方形铺砌的候选二阶常数",
           "value": "正方形特例确定了上界所预示的负系数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "This asks for the specific suggested value only.",
+        "correspondence": {
+          "conclusion": "Does $\\log f_2(d)/n-\\log d$ tend to $-(3+\\log 2)/2$?",
+          "correspondence": "Specializing the leading coefficient to two-dimensional tiles gives one. The limit has the sign in the source.",
+          "definitions": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+          "hypotheses": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+          "reviewer": "site-review-DQFCUmjYvEJO-aVpLeEHALmwP4RnLqfi4P4Jjy8Fbts",
+          "scope": "p. 18, S8 after Problem 8.1",
+          "source_statement": "Even for pure square tilings ( r=2 ), deciding whether c_{2}=-(3+\\log 2)/2 as suggested by ( 7.3 ) remains open."
+        },
+        "dependencies": "Mathlib, finite sets and real arithmetic. All paper-specific definitions appear above the target.",
+        "domains": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+        "evidence": {
+          "audit_sha256": "580d98c62544938793d96e6476fc3f509c0d813934989c1f4dacefdaa69a260e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5cf5bc769128f18e046f713dd2f93a26c1e43c0345a066730bb8bc2a7e3a6e69"
+        },
+        "nonvacuity": "Parallel squares tile every dimension from two onwards.",
+        "preparer": "site-publication-c6d7a679f23355465437f748533c4a0d34a6804b",
+        "reviewer": "site-review-DQFCUmjYvEJO-aVpLeEHALmwP4RnLqfi4P4Jjy8Fbts",
+        "source_sha256": "918d7cec9bbe1a4f05343b1d638224014b32f9e464a7e60a6ae41847cf55b579",
+        "target_digest": "28d8105bcb23344661cb51ab9a04b980b2ae7b585873a09453b25078d718efac"
+      },
+      "source": {
+        "authors": [
+          "Manting Guo",
+          "Peiru Kuang",
+          "Yan Wang"
+        ],
+        "locator": "p. 18, S8 after Problem 8.1",
+        "path": "README.md",
+        "prior_credit": "Guo, Kuang and Wang ask this in Section 8. Zixuan He gives the constant in Theorem 2. Jinghua Deng proves the expansion with a quantitative error in Theorem 1.4.",
+        "revision": "c6d7a679f23355465437f748533c4a0d34a6804b",
+        "sha256": "918d7cec9bbe1a4f05343b1d638224014b32f9e464a7e60a6ae41847cf55b579"
+      },
+      "state": "ready",
+      "target_digest": "28d8105bcb23344661cb51ab9a04b980b2ae7b585873a09453b25078d718efac"
     }
   }
 }
