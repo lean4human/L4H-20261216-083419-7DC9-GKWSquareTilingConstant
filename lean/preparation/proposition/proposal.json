@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Even for pure square tilings ( r=2 ), deciding whether c_{2}=-(3+\\log 2)/2 as suggested by ( 7.3 ) remains open.",
+      "id": "subcube-20",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Tendsto (fun d : ℕ => Real.log (gkwF 2 d {2}) / gkwN d - Real.log d)\n    atTop (𝓝 (-(3 + Real.log 2) / 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c6d7a679f23355465437f748533c4a0d34a6804b",
+  "reading": {
+    "en": {
+      "contribution": "The proposed second order constant for square tilings",
+      "credit": "Guo, Kuang and Wang ask this in Section 8. Zixuan He gives the constant in Theorem 2. Jinghua Deng proves the expansion with a quantitative error in Theorem 1.4.",
+      "motivation": "The square specialization checks the exact negative coefficient suggested by the upper bound.",
+      "statement": "Does $\\log f_2(d)/n-\\log d$ tend to $-(3+\\log 2)/2$?",
+      "title": "The proposed second order constant for square tilings"
+    },
+    "zh": {
+      "contribution": "正方形铺砌的候选二阶常数",
+      "credit": "Guo、Kuang 和 Wang 在第八节提出问题。Zixuan He 在定理 2 给出常数。Jinghua Deng 在定理 1.4 证明了带定量误差的展开式。",
+      "motivation": "正方形特例确定了上界所预示的负系数。",
+      "statement": "$\\log f_2(d)/n-\\log d$ 是否趋于 $-(3+\\log 2)/2$？",
+      "title": "正方形铺砌的候选二阶常数"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-083419-7DC9-GKWSquareTilingConstant",
+  "review_scope": {
+    "boundary_cases": "This asks for the specific suggested value only.",
+    "correspondence": {
+      "conclusion": "Does $\\log f_2(d)/n-\\log d$ tend to $-(3+\\log 2)/2$?",
+      "correspondence": "Specializing the leading coefficient to two-dimensional tiles gives one. The limit has the sign in the source.",
+      "definitions": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+      "hypotheses": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+      "reviewer": "site-review-DQFCUmjYvEJO-aVpLeEHALmwP4RnLqfi4P4Jjy8Fbts",
+      "scope": "p. 18, S8 after Problem 8.1",
+      "source_statement": "Even for pure square tilings ( r=2 ), deciding whether c_{2}=-(3+\\log 2)/2 as suggested by ( 7.3 ) remains open."
+    },
+    "dependencies": "Mathlib, finite sets and real arithmetic. All paper-specific definitions appear above the target.",
+    "domains": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+    "nonvacuity": "Parallel squares tile every dimension from two onwards.",
+    "preparer": "site-publication-c6d7a679f23355465437f748533c4a0d34a6804b",
+    "reviewer": "site-review-DQFCUmjYvEJO-aVpLeEHALmwP4RnLqfi4P4Jjy8Fbts",
+    "source_sha256": "918d7cec9bbe1a4f05343b1d638224014b32f9e464a7e60a6ae41847cf55b579",
+    "target_digest": "28d8105bcb23344661cb51ab9a04b980b2ae7b585873a09453b25078d718efac"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Manting Guo",
+      "Peiru Kuang",
+      "Yan Wang"
+    ],
+    "locator": "p. 18, S8 after Problem 8.1",
+    "path": "README.md",
+    "prior_credit": "Guo, Kuang and Wang ask this in Section 8. Zixuan He gives the constant in Theorem 2. Jinghua Deng proves the expansion with a quantitative error in Theorem 1.4.",
+    "revision": "c6d7a679f23355465437f748533c4a0d34a6804b",
+    "sha256": "918d7cec9bbe1a4f05343b1d638224014b32f9e464a7e60a6ae41847cf55b579"
+  },
+  "source_digest": "918d7cec9bbe1a4f05343b1d638224014b32f9e464a7e60a6ae41847cf55b579",
+  "sources": {
+    "README.md": {
+      "sha256": "918d7cec9bbe1a4f05343b1d638224014b32f9e464a7e60a6ae41847cf55b579"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Topology\nopen scoped Classical\n\nabbrev GKWPoint (q d : ℕ) := Fin d → Fin q\n\ndef gkwCube {q d : ℕ} (B : Set (GKWPoint q d)) (r : ℕ) : Prop :=\n  ∃ (S : Finset (Fin d)) (a : GKWPoint q d),\n    S.card = r ∧ B = {x | ∀ i, i ∉ S → x i = a i}\n\ndef gkwPartitions (q d : ℕ) (D : Set ℕ) (A : Set (GKWPoint q d)) :=\n  {P : Set (Set (GKWPoint q d)) |\n    (∀ B ∈ P, ∃ r ∈ D, gkwCube B r) ∧\n    P.Pairwise Disjoint ∧ ⋃₀ P = A}\n\nnoncomputable def gkwF (q d : ℕ) (D : Set ℕ) : ℝ :=\n  (gkwPartitions q d D Set.univ).ncard\n\nnoncomputable def gkwN (d : ℕ) : ℝ := (2 : ℝ)^(d-1)\n\ndef wishpool_target_prop : Prop :=\n  Tendsto (fun d : ℕ => Real.log (gkwF 2 d {2}) / gkwN d - Real.log d)\n    atTop (𝓝 (-(3 + Real.log 2) / 2))\n",
+    "state": "preparing",
+    "target_digest": "28d8105bcb23344661cb51ab9a04b980b2ae7b585873a09453b25078d718efac"
+  },
+  "target_id": "proposition"
+}
