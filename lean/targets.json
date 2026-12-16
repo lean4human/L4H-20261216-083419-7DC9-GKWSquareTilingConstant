@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-083419-7DC9-GKWSquareTilingConstant",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "28d8105bcb23344661cb51ab9a04b980b2ae7b585873a09453b25078d718efac",
+      "source": {
+        "revision": "c6d7a679f23355465437f748533c4a0d34a6804b",
+        "path": "README.md",
+        "sha256": "918d7cec9bbe1a4f05343b1d638224014b32f9e464a7e60a6ae41847cf55b579",
+        "authors": [
+          "Manting Guo",
+          "Peiru Kuang",
+          "Yan Wang"
+        ],
+        "locator": "p. 18, S8 after Problem 8.1",
+        "prior_credit": "Guo, Kuang and Wang ask this in Section 8. Zixuan He gives the constant in Theorem 2. Jinghua Deng proves the expansion with a quantitative error in Theorem 1.4."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does $\\log f_2(d)/n-\\log d$ tend to $-(3+\\log 2)/2$?",
+          "title": "The proposed second order constant for square tilings",
+          "value": "The square specialization checks the exact negative coefficient suggested by the upper bound."
+        },
+        "zh": {
+          "statement": "$\\log f_2(d)/n-\\log d$ 是否趋于 $-(3+\\log 2)/2$？",
+          "title": "正方形铺砌的候选二阶常数",
+          "value": "正方形特例确定了上界所预示的负系数。"
+        }
+      }
+    }
+  }
 }
